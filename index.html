@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <title>Запись на пляжный волейбол</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f5f7fa;
+      padding: 16px;
+      margin: 0;
+    }
+    h1 {
+      text-align: center;
+      margin-bottom: 4px;
+    }
+    .subtitle {
+      text-align: center;
+      font-size: 14px;
+      color: #555;
+      margin-bottom: 16px;
+    }
+    .card {
+      background: #ffffff;
+      padding: 16px;
+      border-radius: 14px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+    }
+    label {
+      display: block;
+      margin-top: 12px;
+      font-weight: bold;
+    }
+    select, input {
+      width: 100%;
+      padding: 10px;
+      margin-top: 6px;
+      border-radius: 10px;
+      border: 1px solid #ccc;
+      font-size: 16px;
+    }
+    .price {
+      margin-top: 10px;
+      font-size: 18px;
+      text-align: center;
+      font-weight: bold;
+    }
+    button {
+      width: 100%;
+      margin-top: 18px;
+      padding: 14px;
+      font-size: 16px;
+      border-radius: 14px;
+      border: none;
+      background: #0088cc;
+      color: #fff;
+    }
+  </style>
+</head>
+
+<body>
+
+<h1>🏐 Пляжный волейбол</h1>
+<div class="subtitle">
+  Геленджик<br>
+  Пляж 2к25, ул. Революционная, 6
+</div>
+
+<div class="card">
+  <label>Тип тренировки</label>
+  <select id="type" onchange="updatePrice()">
+    <option value="Индивидуальная">Индивидуальная</option>
+    <option value="Групповая">Групповая</option>
+  </select>
+
+  <div class="price" id="price">Цена: 1500 ₽</div>
+
+  <label>Дата</label>
+  <input type="date" id="date">
+
+  <label>Время</label>
+  <select id="time">
+    <option>08:00</option>
+    <option>09:30</option>
+    <option>11:00</option>
+    <option>17:00</option>
+    <option>18:30</option>
+    <option>20:00</option>
+  </select>
+
+  <label>Имя</label>
+  <input type="text" id="name" placeholder="Ваше имя">
+
+  <label>Телефон</label>
+  <input type="tel" id="phone" placeholder="+7 ___ ___ __ __">
+
+  <button onclick="sendData()">Записаться</button>
+</div>
+
+<script>
+  const tg = window.Telegram.WebApp;
+  tg.expand();
+
+  function updatePrice() {
+    const type = document.getElementById("type").value;
+    document.getElementById("price").innerText =
+      type === "Индивидуальная"
+        ? "Цена: 1500 ₽"
+        : "Цена: 800 ₽";
+  }
+
+  function sendData() {
+    const data = {
+      type: document.getElementById("type").value,
+      date: document.getElementById("date").value,
+      time: document.getElementById("time").value,
+      name: document.getElementById("name").value,
+      phone: document.getElementById("phone").value
+    };
+
+    tg.sendData(JSON.stringify(data));
+  }
+</script>
+
+</body>
+</html>
